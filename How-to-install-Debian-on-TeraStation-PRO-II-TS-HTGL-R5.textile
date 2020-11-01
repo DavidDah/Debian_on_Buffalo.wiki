@@ -326,6 +326,8 @@ Now wait for installer to finish (30-40 minutes)
 !https://user-images.githubusercontent.com/23427117/97794751-23ba7f00-1bfe-11eb-9285-ad2a6d681d61.png!
 
 Once installer is done we can login to our new Debian system
+![di17](https://user-images.githubusercontent.com/23427117/97795412-2a4cf480-1c06-11eb-8ec6-940215820d2e.png)
+
 
 
 
