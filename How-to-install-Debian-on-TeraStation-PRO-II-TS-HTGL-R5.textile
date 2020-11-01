@@ -44,10 +44,10 @@ total available disk space.
 <pre><code>
 /boot    290MB
 /        10GB
-swap     2GB
+swap     1GB
 </code></pre>
 
-Run cfdisk for EACH HDD and delete all existing partitions:
+Run fdisk for EACH HDD and delete all existing partitions:
 
 <pre><code>root@ubuntu:~# fdisk /dev/sda</code></pre>
 <pre><code>root@ubuntu:~# fdisk /dev/sdb</code></pre>
