@@ -32,3 +32,165 @@ sdd      8:48   0 465.8G  0 disk
 ├─sdd3   8:51   0    10G  0 part 
 └─sdd4   8:52   0 453.5G  0 part
 </code></pre>
+
+Once when you confirm that all disks are recognized You can proceed with new partition layout, in our case we want to create 3 new partitions
+for Debian and rest of the FREE space we will format once when we install Debian.
+In this case I will use RAID 10 for all 4 drives which means that all data will be mirrored on 2 drives so total capacity will be half of
+total available disk space.
+
+<pre><code>
+/boot    290MB
+/        10GB
+swap     2GB
+</code></pre>
+
+Run cfdisk for EACH HDD and delete all existing partitions:
+
+<pre><code>root@ubuntu:~# fdisk /dev/sda</code></pre>
+<pre><code>root@ubuntu:~# fdisk /dev/sdb</code></pre>
+<pre><code>root@ubuntu:~# fdisk /dev/sdc</code></pre>
+<pre><code>root@ubuntu:~# fdisk /dev/sdd</code></pre>
+
+<pre><code>root@ubuntu:~# fdisk /dev/sda
+
+Welcome to fdisk (util-linux 2.34).
+Changes will remain in memory only, until you decide to write them.
+Be careful before using the write command.
+
+Command (m for help): d
+Partition number (1-6, default 6): 6
+
+Command (m for help): d
+Partition number (1-5, default 5): 5
+
+Partition 4 has been deleted.
+
+Command (m for help): d
+Partition number (1-3, default 3): 3
+
+Partition 3 has been deleted.
+
+Command (m for help): d
+Partition number (1,2, default 2): 2
+
+Partition 2 has been deleted.
+
+Command (m for help): d
+Selected partition 1
+Partition 1 has been deleted.
+
+Command (m for help): p
+Disk /dev/sda: 465.78 GiB, 500107862016 bytes, 976773168 sectors
+Disk model: WDC WD5000AAKS-2
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x3d8ba43a
+</code></pre>
+
+
+Ok let's create some new partitions now for our Terastation
+<pre><code>Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1): 1
+First sector (2048-976773167, default 2048): 
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-976773167, default 976773167): +500MB
+
+Created a new partition 1 of type 'Linux' and of size 477 MiB.
+
+Command (m for help): n
+Partition type
+   p   primary (1 primary, 0 extended, 3 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (2-4, default 2): 5GB
+Value out of range.
+Partition number (2-4, default 2): 2
+First sector (978944-976773167, default 978944): 
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (978944-976773167, default 976773167): +5GB
+
+Created a new partition 2 of type 'Linux' and of size 4.7 GiB.
+
+Command (m for help): n
+Partition type
+   p   primary (2 primary, 0 extended, 2 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (3,4, default 3): 
+First sector (10743808-976773167, default 10743808): 
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (10743808-976773167, default 976773167): +1GB
+
+Created a new partition 3 of type 'Linux' and of size 1.9 GiB.
+
+Command (m for help): p
+Disk /dev/sda: 465.78 GiB, 500107862016 bytes, 976773168 sectors
+Disk model: WDC WD5000AAKS-2
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x3d8ba43a
+
+Device     Boot    Start      End Sectors  Size Id Type
+/dev/sda1           2048   978943  976896  477M 83 Linux
+/dev/sda2         978944 10743807 9764864  4.7G 83 Linux
+/dev/sda3       10743808 12697599 3905536  945M 83 Linux
+
+Command (m for help): 
+</code></pre>
+
+Now we will change partition type for /dev/sda3 to Linux Swap in fdisk
+
+<pre><code>Command (m for help): t  
+Partition number (1-3, default 3): 3
+Hex code (type L to list all codes): 82
+
+Changed type of partition 'Linux' to 'Linux swap / Solaris'.
+
+Command (m for help): p
+Disk /dev/sda: 465.78 GiB, 500107862016 bytes, 976773168 sectors
+Disk model: WDC WD5000AAKS-2
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x3d8ba43a
+
+Device     Boot    Start      End Sectors  Size Id Type
+/dev/sda1           2048   978943  976896  477M 83 Linux
+/dev/sda2         978944 10743807 9764864  4.7G 83 Linux
+/dev/sda3       10743808 12697599 1953792  954M 82 Linux swap / Solaris
+</code></pre>
+
+And write down all changes that we made in cfdisk
+
+<pre><code>
+Command (m for help): w
+The partition table has been altered.
+The kernel still uses the old partitions. The new table will be used at the next reboot. 
+Syncing disks.
+root@ubuntu:~#
+</code></pre>
+
+Now repeat the same process for /dev/sdb /dev/sdc and /dev/sdd.
+
+After we finished repartitioning of HDD's we can start creating RAID 10 for our drives.
+But before that i recommend to reboot your live Ubuntu PC to make sure that partition tables are updated.
+
+After restart first install mdadm package:
+<pre><code>root@ubuntu:~# apt-get install mdadm</code></pre>
+Then create raid 10 for our first partition /dev/sd*1
+
+<pre><code>
+mdadm --create --verbose /dev/md0 --level=10 --raid-devices=4 --metadata=0.90 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sdd1
+mdadm: layout defaults to n2
+mdadm: chunk size defaults to 512K
+mdadm: size set to 487936K
+mdadm: array /dev/md0 started.
+</code></pre>
+Format /dev/md0 to ext3 filesystem (boot MUST be formated to ext3 since kernel doesn't support ext4 yet).
+
