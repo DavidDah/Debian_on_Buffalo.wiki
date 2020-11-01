@@ -1,9 +1,12 @@
 Currently there is several way's to install Debian on Terastation Pro II with stock firmware.
-In this case we will focus on clean install which means taking out HDD drives from Terastation and connecting
-them to external PC which has 4 SATA connectors. 
-Reason for this is because we want to change partition layout since original partition layout have too small partition to install Debian.
-Original partition layout have /boot partition of 300MB, / partition of 500 MB and swap partitions of 128 MB, rest of free space is used
-for data storage under.
+In this case we will focus on clean install which means taking out HDD drives from Terastation 
+and connecting them to external PC which has 4 SATA connectors. 
+
+Main reason for this is because we want to change partition layout since original partition layout have 
+too small partitions to install Debian.
+
+Original partition layout have /boot partition of 300MB, "/" partition of 500 MB and swap partitions of 128 MB, 
+rest of free space is used for data storage.
 
 In this case we will use Ubuntu 20.04.1 LTS from USB stick in live mode
 First you need to connect HDD's to Your PC and verify that all HDD's are recognized by the system.
@@ -182,8 +185,11 @@ After we finished repartitioning of HDD's we can start creating RAID 10 for our 
 But before that i recommend to reboot your live Ubuntu PC to make sure that partition tables are updated.
 
 After restart first install mdadm package:
-<pre><code>root@ubuntu:~# apt-get install mdadm</code></pre>
-Then create raid 10 for our first partition /dev/sd*1 with metadata=0.90 (boot must have metadata 0.90).
+<pre><code>
+root@ubuntu:~# apt-get install mdadm
+</code></pre>
+
+Then create raid 10 for our first partition (boot) on /dev/sd*1 with metadata=0.90 (boot partition must have metadata 0.90).
 
 <pre><code>
 mdadm --create --verbose /dev/md0 --level=10 --raid-devices=4 --metadata=0.90 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sdd1
@@ -191,8 +197,10 @@ mdadm: layout defaults to n2
 mdadm: chunk size defaults to 512K
 mdadm: size set to 487936K
 mdadm: array /dev/md0 started.
+
 </code></pre>
-Format /dev/md0 to ext3 filesystem (boot MUST be formated to ext3 since kernel doesn't support ext4 yet).
+Format /dev/md0 to ext3 filesystem (boot MUST be formatted to ext3 since kernel doesn't support ext4 yet).
+
 <pre><code>root@ubuntu:~# mkfs.ext3 /dev/md0
 mke2fs 1.45.5 (07-Jan-2020)
 Creating filesystem with 243968 4k blocks and 61056 inodes
@@ -248,7 +256,8 @@ unused devices: <none>
 </code></pre>
 
 Now we have our new partition layout and raid created.
-Now mount our future boot partition and download initrd.buffalo and uImage.buffalo directly to boot partition and rename uImage.buffalo.tspro to uImage.buffalo.
+Let's mount our future boot partition and download initrd.buffalo and uImage.buffalo 
+directly to boot partition and rename uImage.buffalo.tspro to uImage.buffalo.
 
 <pre><code>root@ubuntu:~# cd /mnt/boot/
 root@ubuntu:/mnt/boot# wget https://github.com/1000001101000/Debian_on_Buffalo/raw/master/Buster/installer_images/armel_devices/initrd.buffalo
@@ -279,8 +288,14 @@ Now power off Your Ubuntu PC and connect HDD's back to Terastation.
 
 Debian installer should start automatically and Terastation should get IP address from DHCP server in LAN.
 Scan your LAN and find Terastation address or check on your router which IP address was assigned to Your Terastation.
+Default installer username is installer and password is install
 
-Now define root password and select timezone.
+<pre><code>
+username: installer
+password: install
+</code></pre>
+
+Now define root password and select time zone.
 
 Once when partition manager starts select first raid device and select mount point /boot
 
@@ -310,8 +325,7 @@ Finish partitioning and write changes to disk
 Now wait for installer to finish (30-40 minutes)
 !https://user-images.githubusercontent.com/23427117/97794751-23ba7f00-1bfe-11eb-9285-ad2a6d681d61.png!
 
-
-
+Once installer is done we can login to our new Debian system
 
 
 
