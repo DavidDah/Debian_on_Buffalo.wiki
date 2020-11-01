@@ -8,7 +8,7 @@ for data storage under.
 In this case we will use Ubuntu 20.04.1 LTS from USB stick in live mode
 First you need to connect HDD's to Your PC and verify that all HDD's are recognized by the system.
 run command sudo su and then
-`root@ubuntu:~# lsblk|grep sd
+root@ubuntu:~# lsblk|grep sd
 sda      8:0    0 465.8G  0 disk 
 ├─sda1   8:1    0 290.2M  0 part 
 ├─sda2   8:2    0   1.9G  0 part [SWAP]
@@ -28,5 +28,5 @@ sdd      8:48   0 465.8G  0 disk
 ├─sdd1   8:49   0 290.2M  0 part 
 ├─sdd2   8:50   0     2G  0 part [SWAP]
 ├─sdd3   8:51   0    10G  0 part 
-└─sdd4   8:52   0 453.5G  0 part `
+└─sdd4   8:52   0 453.5G  0 part
 
