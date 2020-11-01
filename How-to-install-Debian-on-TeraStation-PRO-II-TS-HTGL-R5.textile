@@ -283,11 +283,12 @@ Scan your LAN and find Terastation address or check on your router which IP addr
 Now define root password and select timezone.
 
 Once when partition manager starts select first raid device and select mount point /boot
+
 !https://user-images.githubusercontent.com/23427117/97794754-24531580-1bfe-11eb-928b-b2f2246638f1.png!
 !https://user-images.githubusercontent.com/23427117/97794755-24531580-1bfe-11eb-89e1-27225128352d.png!
 !https://user-images.githubusercontent.com/23427117/97794756-24ebac00-1bfe-11eb-85e2-fa33b36bbd4b.png!
 !https://user-images.githubusercontent.com/23427117/97794757-24ebac00-1bfe-11eb-9a73-0509d211c29b.png!
-https://user-images.githubusercontent.com/23427117/97794758-24ebac00-1bfe-11eb-8179-156a4851993e.png
+!https://user-images.githubusercontent.com/23427117/97794758-24ebac00-1bfe-11eb-8179-156a4851993e.png!
 
 Now select second raid device (10GB) and mount it as "/" and make sure to select ext4 filesystem for this partition.
 
@@ -297,10 +298,12 @@ Now select second raid device (10GB) and mount it as "/" and make sure to select
 !https://user-images.githubusercontent.com/23427117/97794762-261cd900-1bfe-11eb-9d67-e2ad9a67e638.png!
 
 Now select swap partitions on all 4 drives and mark them as swap (do not mount them).
+
 !https://user-images.githubusercontent.com/23427117/97794763-261cd900-1bfe-11eb-9eec-226268e3aead.png!
 !https://user-images.githubusercontent.com/23427117/97794764-26b56f80-1bfe-11eb-91bb-a0ced5c1ba17.png!
 
 Finish partitioning and write changes to disk
+
 !https://user-images.githubusercontent.com/23427117/97794748-22895200-1bfe-11eb-8b81-69db8eba24ab.png!
 !https://user-images.githubusercontent.com/23427117/97794750-2321e880-1bfe-11eb-8135-1ec951a6eb08.png!
 
