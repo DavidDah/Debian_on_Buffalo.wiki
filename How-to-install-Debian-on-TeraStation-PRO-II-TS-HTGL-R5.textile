@@ -214,6 +214,10 @@ Writing inode tables: done
 Creating journal (4096 blocks): done
 Writing superblocks and filesystem accounting information: done
 
+The Inode size for /boot must be set to 128 for Orion/MV78100 Devices (TS2PRO, Terastation III, Linkstation PRO (LS-GL) etc.
+<pre><code>
+mkfs.ext3 -I 128 /dev/sdx1
+</code></pre>
 root@ubuntu:~#
 </code></pre>
 
