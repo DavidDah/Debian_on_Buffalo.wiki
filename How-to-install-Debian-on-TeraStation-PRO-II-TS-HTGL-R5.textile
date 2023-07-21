@@ -47,7 +47,17 @@ with command:
 cat /proc/mdstat
 </code></pre>
 In case that You see output which say running, stop raid first with command
+<pre><code>
 mdadm --stop /dev/mdX
+</code></pre>
+
+After that remove ALL RAID devices (md0, md1, md2)
+<pre><code>mdadm --remove /dev/md0
+</code></pre>
+<pre><code>mdadm --remove /dev/md1
+</code></pre>
+<pre><code>mdadm --remove /dev/md2
+</code></pre>
 In this case I will use RAID 1 for all 4 drives which means that all 
 data will be mirrored on 2 drives so total capacity will be half of total available disk space.
 /boot partition does NOT support RAID 10 unfortunately.
