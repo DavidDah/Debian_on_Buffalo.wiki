@@ -497,6 +497,19 @@ unused devices: <none>
 
 </code></pre>
 
+Use command blkid to get partition UUID for md2 device so that we are able to add line to /etc/fstab for auto mount.
+<pre><code>
+root@debian:~# blkid|grep md2
+/dev/md2: UUID="f612ceaf-880e-48fa-9bc0-8ebb1ac98b99" BLOCK_SIZE="4096" TYPE="ext4"
+</code></pre>
+Add following line to Your /etc/fstab
+
+<pre><code>
+echo 'UUID="f612ceaf-880e-48fa-9bc0-8ebb1ac98b99"     /mnt/array1      auto nosuid,nodev,nofail,x-gvfs-show 0 0' >> /etc/fstab
+</code></pre>
+DONT FORGET TO REPLACE UUID WITH YOUR UUID FROM BLKID COMMAND!!
+
+
 
 
 
