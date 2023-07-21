@@ -456,6 +456,26 @@ echo '/dev/md2 /mnt/array1 ext4 defaults,nofail,discard 0 0' | sudo tee -a /etc/
 </code></pre>
 
 
+Quicknote:
+after installation Your RAID devices should look like this
+/dev/md0 /boot          ext3
+/dev/md1 /              ext4
+/dev/md2 /mnt/array1    ext4
+
+# cat /proc/mdstat
+Personalities : [linear] [raid0] [raid1] [raid10] [raid6] [raid5] [raid4] [multipath] [faulty] 
+md2 : active raid10 sdd4[3] sdc4[2] sdb4[1] sda4[0]
+      952389632 blocks super 1.2 512K chunks 2 near-copies [4/4] [UUUU]
+      bitmap: 0/8 pages [0KB], 65536KB chunk
+
+md1 : active raid1 sdd3[3] sdc3[1] sdb3[2] sda3[0]
+      10476544 blocks super 1.2 [4/4] [UUUU]
+      
+md0 : active raid1 sdd1[1] sdc1[3] sdb1[2] sda1[0]
+      524224 blocks [4/4] [UUUU]
+      
+unused devices: <none>
+
 
 
 
