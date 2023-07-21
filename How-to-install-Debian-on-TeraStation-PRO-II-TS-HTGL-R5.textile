@@ -1,6 +1,7 @@
 Currently there is several way's to install Debian on Terastation Pro II with stock firmware.
 In this case we will focus on clean install which means taking out HDD drives from Terastation 
 and connecting them to external PC which has 4 SATA connectors. 
+This guide was done on both version of Terastation PRO II (Rack mount TS-RHTGL/R5 and tower TS-HTGL/R5)
 
 Main reason for this is because we want to change partition layout since original partition layout have 
 too small partitions to install Debian.
