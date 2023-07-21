@@ -510,7 +510,7 @@ echo 'UUID="f612ceaf-880e-48fa-9bc0-8ebb1ac98b99"     /mnt/array1      auto nosu
 DONT FORGET TO REPLACE UUID WITH YOUR UUID FROM BLKID COMMAND!!
 
 If you need to slowdown RAID sync process (it takes 6 hours for 4 x 500 GB HDD) You can do that via following command:
-<pre><code>sysctl -w dev.raid.speed_limit_min=5000</code></pre>
+<pre><code>sysctl -w dev.raid.speed_limit_max=5000</code></pre>
 
 
 
