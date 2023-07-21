@@ -9,7 +9,17 @@ too small partitions to install Debian.
 Original partition layout have /boot partition of 300MB, "/" partition of 500 MB and swap partitions of 128 MB, 
 rest of free space is used for data storage which is not suitable for modern Debian installations.
 
-In this case we will use Debian 12 live from USB stick in live mode
+In this case we will use Debian 12 live from USB stick in live mode and mdadm RAID utility.
+Check if mdadm is installed by typing command mdadm in terminal if you get reponse that mdadm doesn't exist
+then install it with following commands.
+<pre><code>
+root@debian:~# apt-get update
+</code></pre>
+
+<pre><code>
+root@debian:~# apt-get install mdadm
+</code></pre>
+
 First you need to connect HDD's to Your PC and verify that all HDD's are recognized by the system.
 run command sudo su and then
 
@@ -212,12 +222,9 @@ Now repeat the same process for /dev/sdb /dev/sdc and /dev/sdd.
 After we finished repartitioning of HDD's we can start creating RAID 1 for our drives.
 But before that i recommend to reboot your live Debian PC to make sure that partition tables are updated.
 
-After restart first install mdadm package:
-<pre><code>
-root@debian:~# apt-get install mdadm
-</code></pre>
 
-Then create raid 10 for our first partition (boot) on /dev/sd*1 with metadata=0.90 (boot partition must have metadata 0.90).
+
+Then create RAID 1 for our first partition (boot) on /dev/sd*1 with metadata=0.90 (boot partition must have metadata 0.90).
 
 <pre><code>
 mdadm --create --verbose /dev/md0 --level=1 --raid-devices=4 --metadata=0.90 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sdd1
