@@ -40,6 +40,14 @@ sdd      8:48   0 465.8G  0 disk
 Once when you confirm that all disks are recognized You can proceed with new partition layout, 
 in our case we want to create 3 new partitions for Debian and rest of the FREE 
 space we will format once when we install Debian.
+
+Check if Your raid has been automatically assembled by Debian live distro
+with command:
+<pre><code>
+cat /proc/mdstat
+</code></pre>
+In case that You see output which say running, stop raid first with command
+mdadm --stop /dev/mdX
 In this case I will use RAID 1 for all 4 drives which means that all 
 data will be mirrored on 2 drives so total capacity will be half of total available disk space.
 
