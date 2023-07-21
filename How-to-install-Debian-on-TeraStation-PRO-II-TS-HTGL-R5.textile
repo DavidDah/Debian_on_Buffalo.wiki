@@ -7,7 +7,7 @@ Main reason for this is because we want to change partition layout since origina
 too small partitions to install Debian.
 
 Original partition layout have /boot partition of 300MB, "/" partition of 500 MB and swap partitions of 128 MB, 
-rest of free space is used for data storage.
+rest of free space is used for data storage which is not suitable for modern Debian installations.
 
 In this case we will use Debian 12 live from USB stick in live mode
 First you need to connect HDD's to Your PC and verify that all HDD's are recognized by the system.
