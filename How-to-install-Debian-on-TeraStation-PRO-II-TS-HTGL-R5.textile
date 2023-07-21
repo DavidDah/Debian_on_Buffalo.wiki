@@ -39,7 +39,7 @@ sdd      8:48   0 465.8G  0 disk
 Once when you confirm that all disks are recognized You can proceed with new partition layout, 
 in our case we want to create 3 new partitions for Debian and rest of the FREE 
 space we will format once when we install Debian.
-In this case I will use RAID 10 for all 4 drives which means that all 
+In this case I will use RAID 1 for all 4 drives which means that all 
 data will be mirrored on 2 drives so total capacity will be half of total available disk space.
 
 <pre><code>
@@ -211,6 +211,7 @@ Allocating group tables: done
 Writing inode tables: done                            
 Creating journal (4096 blocks): done
 Writing superblocks and filesystem accounting information: done
+</code></pre>
 
 The Inode size for /boot must be set to 128 for Orion/MV78100 Devices 
 (TS2PRO, Terastation III, Linkstation PRO (LS-GL) etc.
