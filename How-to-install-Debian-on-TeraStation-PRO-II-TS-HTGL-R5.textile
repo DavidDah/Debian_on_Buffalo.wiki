@@ -460,14 +460,6 @@ It's not a bad idea to maintain a consistent /etc/mdadm.conf file, since you may
 
 A persistent superblock is mandatory for auto-assembly of your RAID devices upon system boot.
 
-NOTE: Were persistent superblocks necessary for kernel raid support? This support has been moved into user space so this section may (or may not) be seriously out of date.
-
-Superblock physical layouts are listed on RAID superblock formats .
-
-<pre><code>
-mdadm --detail --scan >> /etc/mdadm/mdadm.conf
-update-initramfs -u
-</code></pre>
 
 Now let's mount storage and modify /etc/fstab to make sure that storage is mounted after reboot.
 
