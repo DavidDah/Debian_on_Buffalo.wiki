@@ -48,8 +48,17 @@ cat /proc/mdstat
 </code></pre>
 In case that You see output which say running, stop raid first with command
 <pre><code>
-mdadm --stop /dev/mdX
+mdadm --stop /dev/md0
 </code></pre>
+
+<pre><code>
+mdadm --stop /dev/md1
+</code></pre>
+
+<pre><code>
+mdadm --stop /dev/md2
+</code></pre>
+Note: Some debian installation will have different names for RAID devices like /dev/md126 etc..
 
 After that remove ALL RAID devices (md0, md1, md2)
 <pre><code>mdadm --remove /dev/md0
