@@ -168,7 +168,7 @@ Device     Boot    Start      End Sectors  Size Id Type
 /dev/sda3       10743808 12697599 1953792  954M 82 Linux swap / Solaris
 </code></pre>
 
-And write down all changes that we made in cfdisk
+And write down all changes that we made in fdisk
 
 <pre><code>
 Command (m for help): w
@@ -262,27 +262,15 @@ unused devices: <none>
 Now we have our new partition layout and raid created.
 Let's mount our future boot partition and download initrd.buffalo and uImage.buffalo 
 directly to boot partition and rename uImage.buffalo.tspro to uImage.buffalo.
+Use firefox to download initrd.buffal0 and uImage.buffalo
 
-<pre><code>root@debian:~# cd /mnt/boot/
-root@debian:/mnt/boot# wget https://github.com/1000001101000/Debian_on_Buffalo/raw/master/Buster/installer_images/armel_devices/initrd.buffalo
-HTTP request sent, awaiting response... 200 OK
-Length: 7323072 (7.0M) [application/octet-stream]
-Saving to: ‘initrd.buffalo’
+"https://github.com/1000001101000/Debian_on_Buffalo/blob/master/Bookworm/installer_images/armel_devices/initrd.buffalo":https://github.com/1000001101000/Debian_on_Buffalo/blob/master/Bookworm/installer_images/armel_devices/initrd.buffalo
 
-initrd.buffalo 100%[==================================================================================================>]   6.98M  5.68MB/s in 1.2s    
-
-2020-11-01 03:15:46 (5.68 MB/s) - ‘initrd.buffalo’ saved [7323072/7323072]
-
-root@debian:/mnt/boot# wget https://github.com/1000001101000/Debian_on_Buffalo/raw/master/Buster/installer_images/armel_devices/uImage.buffalo.ts2pro
-HTTP request sent, awaiting response... 200 OK
-Length: 2063608 (2.0M) [application/octet-stream]
-Saving to: ‘uImage.buffalo.ts2pro’
-
-uImage.buffalo.ts2pro 100%[===============================================================================================>]   1.97M  4.92MB/s in 0.4s    
-
-2020-11-01 03:16:03 (4.92 MB/s) - ‘uImage.buffalo.ts2pro’ saved [2063608/2063608]
-
-root@debian:/mnt/boot# mv uImage.buffalo.ts2pro uImage.buffalo
+"https://github.com/1000001101000/Debian_on_Buffalo/blob/master/Bookworm/installer_images/armel_devices/uImage.buffalo.ts2pro":https://github.com/1000001101000/Debian_on_Buffalo/blob/master/Bookworm/installer_images/armel_devices/uImage.buffalo.ts2pro
+root@debian:/mnt/boot# cd /home/user/Downloads
+root@debian:/home/user/Downloads# mv uImage.buffalo.ts2pro uImage.buffalo
+root@debian:/home/user/Downloads# mv * /mnt/boot
+root@debian:/home/user/Downloads# cd /mnt/boot
 root@debian:/mnt/boot# ls
 initrd.buffalo  lost+found  uImage.buffalo
 
@@ -368,7 +356,9 @@ Syncing disks.
 Now let's create raid 10 from partitions that we just created
 
 <pre><code>
-root@tspro2:~# mdadm --create --verbose /dev/md2 --level=10 --raid-devices=4 /dev/sda4 /dev/sdb4 /dev/sdc4 /dev/sdd4
+mdadm --create --verbose /dev/md2 --level=10 --raid-devices=4 /dev/sda4 /dev/sdb4 /dev/sdc4 /dev/sdd4
+</code></pre>
+<pre><code>
 mdadm: layout defaults to n2
 mdadm: layout defaults to n2
 mdadm: chunk size defaults to 512K
